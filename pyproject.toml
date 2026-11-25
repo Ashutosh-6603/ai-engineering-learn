@@ -1,0 +1,23 @@
+[project]
+name = "ai-engineering-learn"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Ashutosh-6603", email = "ashutosh6603@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "ipykernel>=7.4",
+    "matplotlib>=3.11",
+    "numpy>=2.5",
+    "pandas>=3.1",
+    "requests>=2.31",
+]
+
+[project.scripts]
+ai-engineering-learn = "ai_engineering_learn:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
