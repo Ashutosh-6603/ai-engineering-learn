@@ -7,7 +7,7 @@ Rough total effort at a steady pace: Phase 0 ≈ 20–30h · Phase 1 ≈ 60–80
 
 ## Phase 0 — Quick Start (end-to-end taste)
 
-- [ ] 0.1 Setup the modern way: `uv` (install Python, `uv init`, `uv add`, `uv run`), VS Code + Ruff, Jupyter, Google Colab. Plus what `pip`/`venv` are, since most tutorials use them
+- [x] 0.1 Setup the modern way: `uv` (install Python, `uv init`, `uv add`, `uv run`), VS Code + Ruff, Jupyter, Google Colab. Plus what `pip`/`venv` are, since most tutorials use them
 - [ ] 0.2 Variables, types, strings, f-strings, lists, dicts, tuples, sets
 - [ ] 0.3 Control flow, functions with type hints, `*args/**kwargs`, comprehensions
 - [ ] 0.4 Classes & objects, modules, imports

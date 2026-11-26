@@ -3,12 +3,12 @@
 ## 📍 Progress
 
 - **Current phase:** Phase 0: Quick Start
-- **Last completed:** - (0.1 pip/venv/Colab part passed the quick check)
-- **Next up:** mid-concept 0.1: `uv` part done. Remaining: Ruff in VS Code, then Jupyter. Then 0.2.
+- **Last completed:** 0.1: Setup (pip/venv, uv, Ruff, Jupyter, Colab)
+- **Next up:** 0.2: Variables, types, strings, f-strings, lists, dicts, tuples, sets
 - **Today's plan:** -
 - **Milestone status:** not started
-- **Concepts since last review:** 0
-- **Weak spots to revisit:** remember to ACTIVATE the venv before `pip install`
+- **Concepts since last review:** 1
+- **Weak spots to revisit:** always check WHICH Python is running (path, not version number); `uv sync` vs `uv add`
 - **Total study time:** 0h
 - **My use case:** <not decided yet>
 
@@ -35,7 +35,8 @@ pip --version                      # path should contain .venv -> venv is active
 
 ```python
 import torch
-print(torch.cuda.is_available())   # True = GPU ready
+
+print(torch.cuda.is_available())  # True = GPU ready
 ```
 
 **Common mistakes:** Forgot the "create + activate venv" steps before `pip install -r requirements.txt`. Didn't know the GPU check command.
@@ -73,6 +74,36 @@ print(torch.cuda.is_available())   # True = GPU ready
 - `uv add` = I want a NEW package. `uv sync` = give me what's already listed.
 - `pyproject.toml` = what I want, `uv.lock` = exactly what I got.
 
+### 0.1c — Ruff (lint + format)
+
+**In one line:** Ruff = ESLint + Prettier in one fast tool.
+**Key ideas:**
+
+- `uv add --dev ruff` puts it under `[dependency-groups] dev` (like devDependencies).
+- `ruff format` only changes how code LOOKS. It never moves or deletes lines.
+- `ruff check` finds real problems (unused imports F401, unsorted imports I001). `--fix` changes code.
+- My choice: on save, only format + organize imports (safe). Run `ruff check --fix` by hand.
+- Some imports are on purpose with no visible use (side effects, like `import 'dotenv/config'`). Mark them `# noqa: F401`.
+
+**Common mistakes:** Expected format-on-save to sort imports. That's a lint fix, not formatting.
+
+### 0.1d — Jupyter notebooks
+
+**In one line:** A notebook is a saved REPL: run code in cells, and variables stay in memory between cells.
+**Key ideas:**
+
+- Needs `ipykernel` in the venv. Pick the kernel top-right.
+- Check the kernel with `import sys; print(sys.executable)`. The path must contain `.venv`.
+- **Stale memory:** editing a cell without re-running it means memory still holds the OLD value.
+- Before trusting results: **Restart → Run All**.
+
+**Common mistakes:** Picked "Python 3.13.5" as the kernel, but it was the GLOBAL Python (same version as the venv!). Fixed via Python: Select Interpreter → `.venv\Scripts\python.exe`.
+**Exercise I did:** `playground.ipynb`: checked the kernel path, then saw `price` stay 100 after editing a cell without running it. ✅
+**Remember:**
+
+- The path tells the truth, the version number doesn't.
+- Restart → Run All before believing any result.
+
 ---
 
 ## 🏁 Milestones
@@ -85,4 +116,7 @@ print(torch.cuda.is_available())   # True = GPU ready
 - **uv:** fast all-in-one Python tool (Python versions + venv + packages + lockfile). Like pnpm.
 - **lockfile (`uv.lock`):** exact versions of every package, so every machine installs the same thing.
 - **direct vs sub-dependency:** direct = I asked for it; sub = a package I asked for needs it.
+- **Ruff:** Python linter + formatter (ESLint + Prettier).
+- **Kernel:** the Python process that runs a notebook's cells and holds its memory.
+- **Side-effect import:** an import used for what it does on load, not for a name you use later.
 - **PATH:** the list of folders the terminal searches for commands. Read once when the terminal starts.
