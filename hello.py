@@ -1,28 +1,10 @@
-dataset = [
-    {"text": "  GREAT phone ", "label": "positive"},
-    {"text": "bad battery", "label": "negative"},
-    {"text": "Love it!!", "label": "positive"},
-]
+scores: list[float] = [0.95, 0.42, 0.78, 0.31, 0.88]
 
-print(len(dataset))
+count: int = 0
 
-print(dataset[0]["text"].strip().lower())
+for i in scores:
+    if i >= 0.7:
+        count += 1
 
-dataset.append({"text": "screen broke", "label": "negative"})
-print(len(dataset))
-
-unique_labels = {
-    dataset[0]["label"],
-    dataset[1]["label"],
-    dataset[2]["label"],
-    dataset[3]["label"],
-}
-
-num_labels = len(unique_labels)
-print(num_labels)
-
-label2id = {"negative": 0, "positive": 1}
-
-print(label2id[dataset[-1]["label"]])
-
-print(f"Dataset: {len(dataset)} rows | {num_labels} classes")
+print(count)
+print(f"{count} out of {len(scores)} predictions are trustworthy")
